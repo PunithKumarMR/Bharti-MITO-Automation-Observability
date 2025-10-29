@@ -1,0 +1,22 @@
+{
+  "IBM": {
+    "table": "tbl_autodiscovery_HealthCheck_IBM",
+    "select_query": "SELECT * FROM tbl_autodiscovery_HealthCheck_IBM WHERE vendor = 'IBM';",
+    "upsert_query": "INSERT INTO tbl_autodiscovery_HealthCheck_IBM (id, neid, host_name, ip_address, circle_code, zabbix_host_name, last_updated, status, automation, ip_type, vendor) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) ON DUPLICATE KEY UPDATE neid=VALUES(neid), host_name=VALUES(host_name), ip_address=VALUES(ip_address), circle_code=VALUES(circle_code), zabbix_host_name=VALUES(zabbix_host_name), last_updated=VALUES(last_updated), status=VALUES(status), automation=VALUES(automation), ip_type=VALUES(ip_type), vendor=VALUES(vendor);"
+  },
+  "Cisco": {
+    "table": "tbl_autodiscovery_HealthCheck_IBM",
+    "select_query": "SELECT * FROM tbl_autodiscovery_HealthCheck_IBM WHERE vendor = 'Cisco';",
+    "upsert_query": "INSERT INTO tbl_autodiscovery_HealthCheck_IBM (id, neid, host_name, ip_address, circle_code, zabbix_host_name, last_updated, status, automation, ip_type, vendor) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) ON DUPLICATE KEY UPDATE neid=VALUES(neid), host_name=VALUES(host_name), ip_address=VALUES(ip_address), circle_code=VALUES(circle_code), zabbix_host_name=VALUES(zabbix_host_name), last_updated=VALUES(last_updated), status=VALUES(status), automation=VALUES(automation), ip_type=VALUES(ip_type), vendor=VALUES(vendor);"
+  },
+  "Ericsson": {
+    "table": "tbl_autodiscovery_HealthCheck_IBM",
+    "select_query": "SELECT * FROM tbl_autodiscovery_HealthCheck_IBM WHERE vendor = 'Ericsson';",
+    "upsert_query": "INSERT INTO tbl_autodiscovery_HealthCheck_IBM (id, neid, host_name, ip_address, circle_code, zabbix_host_name, last_updated, status, automation, ip_type, vendor) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) ON DUPLICATE KEY UPDATE neid=VALUES(neid), host_name=VALUES(host_name), ip_address=VALUES(ip_address), circle_code=VALUES(circle_code), zabbix_host_name=VALUES(zabbix_host_name), last_updated=VALUES(last_updated), status=VALUES(status), automation=VALUES(automation), ip_type=VALUES(ip_type), vendor=VALUES(vendor);"
+  },
+  "OpenShift": {
+    "table": "tbl_autodiscovery_HealthCheck_IBM",
+    "source_query": "SELECT neId AS neid, Hostname AS host_name, IPAddress AS ip_address, Circle AS circle_code, Hostname AS zabbix_host_name, Last_Updated AS last_updated, CASE WHEN Login_status = 'yes' THEN 'Active' ELSE 'Inactive' END AS status, CASE WHEN Login_status = 'yes' THEN 'Enable' ELSE 'Disable' END AS automation, CASE WHEN INSTR(IPAddress, ':') > 0 THEN 'IPv6' WHEN INSTR(IPAddress, '.') > 0 THEN 'IPv4' ELSE 'Invalid' END AS ip_type, 'OpenShift' AS vendor FROM mito_inventory.new_provisioner_nodes WHERE Hostname <> 'PROVISIONER.';",
+    "upsert_query": "INSERT INTO tbl_autodiscovery_HealthCheck_IBM (neid, host_name, ip_address, circle_code, zabbix_host_name, last_updated, status, automation, ip_type, vendor) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) ON DUPLICATE KEY UPDATE host_name=VALUES(host_name), ip_address=VALUES(ip_address), circle_code=VALUES(circle_code), zabbix_host_name=VALUES(zabbix_host_name), last_updated=VALUES(last_updated), status=VALUES(status), automation=VALUES(automation), ip_type=VALUES(ip_type), vendor=VALUES(vendor);"
+  }
+}
